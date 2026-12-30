@@ -1,9 +1,9 @@
-# Architecture — DerbyLog
+# DerbyLog: Architecture
 
 | | |
 |---|---|
 | **Author** | Mutombo Kabau |
-| **Version** | v0.2 — Draft |
+| **Version** | v0.2 (draft) |
 | **Date** | 29 Dec 2026 |
 | **Related** | [PRD](./PRD.md) |
 
@@ -30,7 +30,7 @@ The requirements that actually shape the system. Most FRs don't change the archi
 | AD-3 | **Read-heavy traffic with Saturday spikes.** Far more people view than write; peaks on match mornings. | NFR-P2, NFR-A1 | Public pages should be cached/pre-rendered so the database isn't hit on every view. |
 | AD-4 | **Low data usage on weak mobile networks.** | NFR-P1, NFR-D1, NFR-D2, NFR-X3 | Server-rendered pages, small JS bundles, compressed images, offline caching of viewed fixtures. |
 | AD-5 | **Timely updates to followers.** Fixture changes and results must reach followers quickly; live scores later. | FR-8, FR-9 | Needs a notification mechanism now, and a real-time channel (later) that sends tiny updates. |
-| AD-6 | **No learner personal data in v1.** | NFR-PR1–3 | The data model deliberately has no player tables in v1. Keeps POPIA risk low. |
+| AD-6 | **No learner personal data in v1.** | NFR-PR1 to NFR-PR3 | The data model deliberately has no player tables in v1. Keeps POPIA risk low. |
 
 ## 3. Constraints
 
@@ -122,8 +122,8 @@ flowchart TB
   U["Users<br/>(mobile browser)"]
 
   subgraph Vercel
-    WEB["Web App<br/>Next.js — server-rendered pages,<br/>cached public pages, PWA offline cache"]
-    API["API<br/>Next.js Route Handlers / Server Actions —<br/>permission checks, match state machine"]
+    WEB["Web App<br/>Next.js: server-rendered pages,<br/>cached public pages, PWA offline cache"]
+    API["API<br/>Next.js Route Handlers / Server Actions:<br/>permission checks, match state machine"]
     CRON["Scheduled Jobs<br/>e.g. remind admins of missing results"]
   end
 

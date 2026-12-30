@@ -1,9 +1,9 @@
-# PRD: Product Requirements Document — DerbyLog
+# DerbyLog: Product Requirements Document (PRD)
 
 | | |
 |---|---|
 | **Author** | Mutombo Kabau |
-| **Version** | v0.4 — Draft |
+| **Version** | v0.4 (draft) |
 | **Date** | 29 Dec 2026 |
 | **Status** | In review |
 
@@ -19,7 +19,7 @@ South Africa has a huge school sports culture, but fixtures and results have no 
 
 For example, a parent who wants to know the kick-off time of their son's U15 match on Saturday may have to check the school's Facebook page, scroll through a parents' WhatsApp group and still end up phoning another parent. A parent who can't attend has no reliable way to follow the score. Sports departments re-send the same fixture list through several channels every week, and old scholars have no way to look back at their school's results history.
 
-> **TODO:** add evidence — e.g. count how many channels 3 schools use to post results, or quotes from 5 parents.
+> **TODO:** add evidence, e.g. count how many channels 3 schools use to post results, or quotes from 5 parents.
 
 ## 3. Goals and Non-Goals
 
@@ -42,13 +42,13 @@ For example, a parent who wants to know the kick-off time of their son's U15 mat
 
 ## 4. Target Users / Personas
 
-### Thandi — Parent
+### Thandi, Parent
 Mother of a boy who plays U15 rugby. Works Saturdays some weeks, so she often can't go to matches. Currently relies on a busy parents' WhatsApp group for kick-off times and scores, and frequently misses updates.
 
-### Mr Dlamini — Head of Sport
+### Mr Dlamini, Head of Sport
 Runs the sports department at a Gauteng high school. Plans transport, coaches and fields for the whole season. Spends hours every week re-sending fixture changes to parents across email, WhatsApp and Facebook, and still gets calls asking "what time is the game?"
 
-### Sipho — Old Scholar
+### Sipho, Old Scholar
 32-year-old who played for his school's 1st XV in 2011. Follows his old school's rugby every season and wants to compare this year's team with past results, but the school's website has no historical records.
 
 ## 5. User Stories
@@ -188,12 +188,12 @@ Targets apply to the v1 pilot, measured by the end of the first winter rugby sea
 
 | Milestone | What's included | Target |
 |---|---|---|
-| M0 — Planning | PRD, architecture doc + ADRs, ERD, repo and CI set up | December 2026 |
-| M1 — MVP build | FR-1 to FR-5 and FR-11 (Must haves), core NFRs | January – February 2027 |
-| M2 — Pilot onboarding | Recruit 5 schools, verify staff accounts, load season fixtures | March 2027 |
-| M3 — Live for winter rugby season | Public launch for pilot schools; Should haves (FR-6 to FR-8) if ready | Start of the 2027 winter rugby season |
-| M4 — Stretch | Live scores (FR-9, FR-10) if data quality targets are being met | Mid-season |
-| M5 — Review | Measure success metrics, survey staff, plan v2 | End of season |
+| M0: Planning | PRD, architecture doc + ADRs, ERD, repo and CI set up | December 2026 |
+| M1: MVP build | FR-1 to FR-5 and FR-11 (Must haves), core NFRs | January to February 2027 |
+| M2: Pilot onboarding | Recruit 5 schools, verify staff accounts, load season fixtures | March 2027 |
+| M3: Live for winter rugby season | Public launch for pilot schools; Should haves (FR-6 to FR-8) if ready | Start of the 2027 winter rugby season |
+| M4: Stretch | Live scores (FR-9, FR-10) if data quality targets are being met | Mid-season |
+| M5: Review | Measure success metrics, survey staff, plan v2 | End of season |
 
 > Dates are estimates and depend on the university workload.
 
