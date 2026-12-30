@@ -11,10 +11,35 @@ datasource db {
 
 // ---------- schools module ----------
 model School {
-  id        String  @id @default(uuid()) @db.Uuid
-  name      String
-  shortName String? @map("short_name")
-  slug      String  @unique
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String
+  shortName    String       @map("short_name")
+  slug         String       @unique
+  badgePath    String?      @map("badge_path")
+  mainColour   String       @map("main_colour")
+  secondColour String       @map("second_colour")
+  thirdColour  String?      @map("third_colour")
+  address      String?
+  town         String
+  province     String
+  foundedYear  Int?         @map("founded_year")
+  motto        String?
+  about        String?
+  learnerCount Int?         @map("learner_count")
+  boarderCount Int?         @map("boarder_count")
+  website      String?
+  phone        String?
+  email        String?
+  status       SchoolStatus @default(ACTIVE)
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @default(now()) @updatedAt @map("updated_at")
 
   @@map("schools")
+}
+
+enum SchoolStatus {
+  ACTIVE @map("active")
+  HIDDEN @map("hidden")
+
+  @@map("school_status")
 }
