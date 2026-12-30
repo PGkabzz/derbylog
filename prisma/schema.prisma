@@ -1,0 +1,20 @@
+// Turns the models below into TypeScript code we can use in the app
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Which kind of database we use. The address is in prisma.config.ts
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- schools module ----------
+model School {
+  id        String  @id @default(uuid()) @db.Uuid
+  name      String
+  shortName String? @map("short_name")
+  slug      String  @unique
+
+  @@map("schools")
+}
