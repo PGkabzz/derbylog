@@ -46,3 +46,6 @@ next-env.d.ts
 
 # notes for coding tools (stay on this laptop)
 /AGENTS.md
+
+# our own coding rules, only for reference (stay on this laptop)
+/docs/coding-rules.md

@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Author** | Mutombo Kabau |
-| **Version** | v0.2 (draft) |
-| **Date** | 29 Dec 2026 |
+| **Version** | v0.3 (draft) |
+| **Date** | 30 Dec 2026 |
 | **Related** | [PRD](./PRD.md) |
 
 ---
@@ -181,6 +181,7 @@ flowchart TB
 1. Each module lives in `src/modules/<name>/` with its own logic, types and database queries.
 2. Pages and API routes call a module's public functions. They never query the database directly.
 3. A module never reads another module's tables. It asks that module instead.
+4. To read data, a page calls the module function directly, with no API in between. To save data, a form calls a Server Action. We add API routes only when something outside the website needs our data, such as a phone app.
 
 ### What's *not* in this diagram (and why)
 
@@ -228,6 +229,8 @@ Each feature gets its own branch, made from `dev`, and goes back into `dev` with
 | Database access | Prisma 7, only inside modules (ADR-0005) |
 | Caching | Shared copies of public pages, refreshed as soon as something changes (ADR-0006) |
 | Change log | Every fixture, score and role change saves who did it and when (NFR-S3) |
+| Pictures | Files in Supabase Storage. The table only saves the path, such as `badges/queens-college.png` |
+| Look and feel | Colours, fonts and sizes in one place, and shared parts for every page |
 | Keys and passwords | In `.env` files and the hosting settings, never in the repo (NFR-S5) |
 | Errors | Sentry (NFR-A3). How the app handles errors is still to be written. |
 
