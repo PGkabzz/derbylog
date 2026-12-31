@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
+import { SchoolHeader } from "@/modules/schools/components/school-header";
 import { getSchoolBySlug } from "@/modules/schools/queries";
-import { GlowPanel } from "@/components/shared/glow-panel";
 
 export default async function SchoolPage({
   params,
@@ -14,12 +14,7 @@ export default async function SchoolPage({
 
   return (
     <main>
-      <GlowPanel shape="header">
-        <h1>{school.name}</h1>
-        <p>
-          {school.town}, {school.province}
-        </p>
-      </GlowPanel>
+      <SchoolHeader school={school} />
     </main>
   );
 }

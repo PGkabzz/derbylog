@@ -17,3 +17,6 @@ export function getSchoolBySlug(slug: string) {
     },
   });
 }
+
+// The school that getSchoolBySlug gives back, for the props of components.
+export type School = NonNullable<Awaited<ReturnType<typeof getSchoolBySlug>>>;
