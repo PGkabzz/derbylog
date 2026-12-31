@@ -1,5 +1,6 @@
 import { ChevronLeft, MapPin, Bell } from "lucide-react";
 import { GlowPanel } from "@/components/shared/glow-panel";
+import { schoolColours } from "../colours";
 import type { School } from "../queries";
 import { SchoolBadge } from "./school-badge";
 import Link from "next/link";
@@ -10,14 +11,8 @@ type SchoolHeaderProps = {
 };
 
 export function SchoolHeader({ school }: SchoolHeaderProps) {
-  const colours = [
-    school.mainColour,
-    school.secondColour,
-    school.thirdColour,
-  ].filter((colour) => colour !== null);
-
   return (
-    <GlowPanel shape="header" colours={colours}>
+    <GlowPanel shape="header" colours={schoolColours(school)}>
       <div className="mb-4 flex items-center gap-2">
         <Button asChild variant="glass" size="icon-lg" className="mr-auto">
           <Link href="/" aria-label="Back">

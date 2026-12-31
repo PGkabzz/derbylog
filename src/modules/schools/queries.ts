@@ -14,6 +14,7 @@ export function getSchoolBySlug(slug: string) {
       mainColour: true,
       secondColour: true,
       thirdColour: true,
+      motto: true,
     },
   });
 }
