@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Author** | Mutombo Kabau |
-| **Version** | v0.3 (draft) |
-| **Date** | 30 Dec 2026 |
+| **Version** | v0.4 (draft) |
+| **Date** | 31 Dec 2026 |
 | **Related** | [PRD](./PRD.md) |
 
 ---
@@ -230,7 +230,7 @@ Each feature gets its own branch, made from `dev`, and goes back into `dev` with
 | Caching | Shared copies of public pages, refreshed as soon as something changes (ADR-0006) |
 | Change log | Every fixture, score and role change saves who did it and when (NFR-S3) |
 | Pictures | Files in Supabase Storage. The table only saves the path, such as `badges/queens-college.png` |
-| Look and feel | Colours, fonts and sizes in one place, and shared parts for every page |
+| Look and feel | Colours, fonts and corners in one place (`globals.css`), and shared parts for every page. shadcn/ui for the hard parts (ADR-0008) |
 | Keys and passwords | In `.env` files and the hosting settings, never in the repo (NFR-S5) |
 | Errors | Sentry (NFR-A3). How the app handles errors is still to be written. |
 
@@ -245,6 +245,7 @@ Each feature gets its own branch, made from `dev`, and goes back into `dev` with
 | [0005](./adr/0005-use-prisma-7.md) | Use Prisma 7 | Accepted |
 | [0006](./adr/0006-cache-public-pages.md) | Cache public pages | Accepted |
 | 0007 | Live updates: polling, SSE or Supabase Realtime | To do (stretch) |
+| [0008](./adr/0008-use-shadcn-ui.md) | Use shadcn/ui for the hard screen parts | Accepted |
 
 ## 13. Risks & Open Questions
 
