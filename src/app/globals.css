@@ -106,3 +106,15 @@
     @apply bg-background text-base text-foreground;
   }
 }
+
+/* The standard panel: our dark blue with one glow in the bottom right corner. */
+@utility panel-blue {
+  background-image:
+    radial-gradient(
+      ellipse 58% 92% at 106% 114%,
+      var(--glow-cyan) 0%,
+      var(--glow-blue) 40%,
+      transparent 100%
+    ),
+    linear-gradient(97deg, var(--primary) 30%, #0e2350 100%);
+}

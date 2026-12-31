@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Author** | Mutombo Kabau |
-| **Version** | v0.4 (draft) |
-| **Date** | 29 Dec 2026 |
+| **Version** | v0.5 (draft) |
+| **Date** | 31 Dec 2026 |
 | **Status** | In review |
 
 ---
@@ -84,6 +84,7 @@ Runs the sports department at a Gauteng high school. Plans transport, coaches an
 | FR-11 | There are four roles: Platform Admin, School Admin, Coach and Viewer. A Platform Admin can create schools and invite School Admins, and a School Admin can invite coaches for their own school. | Must | US-4 |
 | FR-12 | Every match has one clear status: Scheduled, Postponed, Cancelled, Live, Abandoned, Result Pending or Final. Only the right roles can change it. | Must | US-1, US-2, US-5 |
 | FR-13 | A school can host a festival. The host school manages every fixture in it. | Should | US-4, US-6 |
+| FR-14 | An admin can choose the background of a school from a few previews, made from the school's own colours. The choice decides which colour is main, second and third. | Should | US-7 |
 
 ## 7. Non-Functional Requirements
 
@@ -207,3 +208,4 @@ Targets apply to the v1 pilot, measured by the end of the first winter rugby sea
 6. Is rugby-only the right v1 sport, or does the pilot group need hockey/netball too?
 7. Do we need a parent's consent when a learner under 18 makes an account?
 8. Do we keep a profile photo? The ERD has a field for it, but NFR-PR2 does not allow it.
+9. Who chooses the school background (FR-14): only a Platform Admin, or also the School Admin? ADR-0004 lets a School Admin edit their own school page, but not the name or badge.
