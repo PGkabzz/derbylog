@@ -4,7 +4,7 @@ import { PanelSheen } from "./panel-sheen";
 
 // The shapes from our design. Change one here and it changes on every screen.
 const shapes = {
-  header: "rounded-b-card px-4 pt-16 pb-6",
+  header: "rounded-b-card px-4 pt-3 pb-5",
   card: "rounded-card p-4",
   tile: "size-22 rounded-picture p-3",
 };
