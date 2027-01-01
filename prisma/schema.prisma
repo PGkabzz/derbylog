@@ -111,5 +111,6 @@ model Jersey {
   teams     Team[]
   school    School @relation(fields: [schoolId], references: [id])
 
+  @@unique([schoolId, name])
   @@map("jerseys")
 }

@@ -134,19 +134,73 @@ const schools = [
   },
 ];
 
+// Every school gets three rugby teams in each age group: A, B and C.
+const ageGroups = ["U14", "U15", "U16", "OPEN"] as const;
+const levels = [1, 2, 3];
+
+// Saves one jersey of a school and gives back the row.
+async function saveJersey(schoolId: string, name: string, imagePath: string) {
+  const jersey = { schoolId, name, imagePath };
+
+  return db.jersey.upsert({
+    where: { schoolId_name: { schoolId, name } },
+    update: jersey,
+    create: jersey,
+  });
+}
+
 async function main() {
+  const rugby = await db.sport.upsert({
+    where: { name: "Rugby" },
+    update: { openSuffix: "XV" },
+    create: { name: "Rugby", openSuffix: "XV" },
+  });
+
   // upsert: update the school if its slug is already there, else create it
   for (const school of schools) {
-    await db.school.upsert({
+    const savedSchool = await db.school.upsert({
       where: { slug: school.slug },
       update: school,
       create: school,
     });
+
+    const firstTeam = await saveJersey(
+      savedSchool.id,
+      "First team",
+      `jerseys/${school.slug}-first-team.png`,
+    );
+    const otherTeams = await saveJersey(
+      savedSchool.id,
+      "Other teams",
+      `jerseys/${school.slug}-other-teams.png`,
+    );
+
+    for (const ageGroup of ageGroups) {
+      for (const level of levels) {
+        const team = {
+          schoolId: savedSchool.id,
+          sportId: rugby.id,
+          ageGroup,
+          level,
+        };
+
+        // Only the 1st XV wears the first team jersey.
+        const isFirstTeam = ageGroup === "OPEN" && level === 1;
+        const jersey = isFirstTeam ? firstTeam : otherTeams;
+
+        await db.team.upsert({
+          where: { schoolId_sportId_ageGroup_level: team },
+          update: { jerseyId: jersey.id },
+          create: { ...team, jerseyId: jersey.id },
+        });
+      }
+    }
   }
 
   const saved = await db.school.findMany();
   console.log("Schools in the database:", saved.length);
   console.table(saved, ["name", "town", "badgePath", "status"]);
+  console.log("Teams in the database:", await db.team.count());
 }
 
 main().finally(() => db.$disconnect());
