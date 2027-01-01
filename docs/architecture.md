@@ -178,7 +178,7 @@ flowchart TB
   FX --> DB
 ```
 
-1. Each module lives in `src/modules/<name>/` with its own logic, types, database queries and screen parts (`components/`). Pages in `src/app` only put these together.
+1. Each module lives in `src/modules/<name>/` with its own logic, types, database queries, screen parts (`components/`) and tests (`tests/`). Pages in `src/app` only put these together.
 2. Pages and API routes call a module's public functions. They never query the database directly.
 3. A module never reads another module's tables. It asks that module instead.
 4. To read data, a page calls the module function directly, with no API in between. To save data, a form calls a Server Action. We add API routes only when something outside the website needs our data, such as a phone app.
@@ -218,7 +218,7 @@ Tables for players and for live scores from viewers are drawn in grey. They are 
 | Staging | Vercel, from the `dev` branch | Test database |
 | Production | Vercel, from the `main` branch | Real database |
 
-Each feature gets its own branch, made from `dev`, and goes back into `dev` with a pull request. When `dev` is tested, a pull request takes it into `main`. The automatic checks must pass before anything is merged.
+Each feature gets its own branch, made from `dev`, and goes back into `dev` with a pull request. When `dev` is tested, a pull request takes it into `main`. The automatic checks must pass before anything is merged: formatting, lint, types, and tests with at least 80% coverage of our modules and shared parts.
 
 ## 11. Cross-Cutting Concerns
 

@@ -9,11 +9,14 @@ export default defineConfig({
     // A pretend browser, so we can test React components
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
-    // Remove this line once the first test exists
-    passWithNoTests: true,
     coverage: {
-      // The rules live in the modules, so that is where coverage counts
-      include: ["src/modules/**/*.{ts,tsx}"],
+      // Our own code: the modules and the shared parts
+      include: [
+        "src/modules/**/*.{ts,tsx}",
+        "src/components/shared/**/*.{ts,tsx}",
+      ],
+      // Made-up data for the tests is not code to measure
+      exclude: ["src/**/sample-*.ts"],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },
   },
