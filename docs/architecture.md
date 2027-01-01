@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Author** | Mutombo Kabau |
-| **Version** | v0.3 (draft) |
-| **Date** | 30 Dec 2026 |
+| **Version** | v0.4 (draft) |
+| **Date** | 31 Dec 2026 |
 | **Related** | [PRD](./PRD.md) |
 
 ---
@@ -178,7 +178,7 @@ flowchart TB
   FX --> DB
 ```
 
-1. Each module lives in `src/modules/<name>/` with its own logic, types and database queries.
+1. Each module lives in `src/modules/<name>/` with its own logic, types, database queries, screen parts (`components/`) and tests (`tests/`). Pages in `src/app` only put these together.
 2. Pages and API routes call a module's public functions. They never query the database directly.
 3. A module never reads another module's tables. It asks that module instead.
 4. To read data, a page calls the module function directly, with no API in between. To save data, a form calls a Server Action. We add API routes only when something outside the website needs our data, such as a phone app.
@@ -218,7 +218,7 @@ Tables for players and for live scores from viewers are drawn in grey. They are 
 | Staging | Vercel, from the `dev` branch | Test database |
 | Production | Vercel, from the `main` branch | Real database |
 
-Each feature gets its own branch, made from `dev`, and goes back into `dev` with a pull request. When `dev` is tested, a pull request takes it into `main`. The automatic checks must pass before anything is merged.
+Each feature gets its own branch, made from `dev`, and goes back into `dev` with a pull request. When `dev` is tested, a pull request takes it into `main`. The automatic checks must pass before anything is merged: formatting, lint, types, and tests with at least 80% coverage of our modules and shared parts.
 
 ## 11. Cross-Cutting Concerns
 
@@ -230,7 +230,7 @@ Each feature gets its own branch, made from `dev`, and goes back into `dev` with
 | Caching | Shared copies of public pages, refreshed as soon as something changes (ADR-0006) |
 | Change log | Every fixture, score and role change saves who did it and when (NFR-S3) |
 | Pictures | Files in Supabase Storage. The table only saves the path, such as `badges/queens-college.png` |
-| Look and feel | Colours, fonts and sizes in one place, and shared parts for every page |
+| Look and feel | Colours, fonts and corners in one place (`globals.css`), and shared parts for every page: `src/components/ui` comes from shadcn/ui, for the hard parts (ADR-0008), and `src/components/shared` is made by us |
 | Keys and passwords | In `.env` files and the hosting settings, never in the repo (NFR-S5) |
 | Errors | Sentry (NFR-A3). How the app handles errors is still to be written. |
 
@@ -245,6 +245,7 @@ Each feature gets its own branch, made from `dev`, and goes back into `dev` with
 | [0005](./adr/0005-use-prisma-7.md) | Use Prisma 7 | Accepted |
 | [0006](./adr/0006-cache-public-pages.md) | Cache public pages | Accepted |
 | 0007 | Live updates: polling, SSE or Supabase Realtime | To do (stretch) |
+| [0008](./adr/0008-use-shadcn-ui.md) | Use shadcn/ui for the hard screen parts | Accepted |
 
 ## 13. Risks & Open Questions
 

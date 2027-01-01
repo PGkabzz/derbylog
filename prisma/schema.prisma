@@ -33,6 +33,8 @@ model School {
   status       SchoolStatus @default(ACTIVE)
   createdAt    DateTime     @default(now()) @map("created_at")
   updatedAt    DateTime     @default(now()) @updatedAt @map("updated_at")
+  teams        Team[]
+  jerseys      Jersey[]
 
   @@map("schools")
 }
@@ -42,4 +44,73 @@ enum SchoolStatus {
   HIDDEN @map("hidden")
 
   @@map("school_status")
+}
+
+model Sport {
+  id         String  @id @default(uuid()) @db.Uuid
+  name       String  @unique
+  openSuffix String? @map("open_suffix")
+  icon       String?
+  active     Boolean @default(true)
+  teams      Team[]
+
+  @@map("sports")
+}
+
+model Team {
+  id        String     @id @default(uuid()) @db.Uuid
+  schoolId  String     @map("school_id") @db.Uuid
+  sportId   String     @map("sport_id") @db.Uuid
+  jerseyId  String?    @map("jersey_id") @db.Uuid
+  ageGroup  AgeGroup   @map("age_group")
+  level     Int
+  status    TeamStatus @default(ACTIVE)
+  createdAt DateTime   @default(now()) @map("created_at")
+  school    School     @relation(fields: [schoolId], references: [id])
+  sport     Sport      @relation(fields: [sportId], references: [id])
+  jersey    Jersey?    @relation(fields: [jerseyId], references: [id])
+
+  @@unique([schoolId, sportId, ageGroup, level])
+  @@map("teams")
+}
+
+enum TeamStatus {
+  ACTIVE @map("active")
+  HIDDEN @map("hidden")
+
+  @@map("team_status")
+}
+
+enum AgeGroup {
+  U7   @map("u7")
+  U8   @map("u8")
+  U9   @map("u9")
+  U10  @map("u10")
+  U11  @map("u11")
+  U12  @map("u12")
+  U13  @map("u13")
+  U14  @map("u14")
+  U15  @map("u15")
+  U16  @map("u16")
+  U17  @map("u17")
+  U18  @map("u18")
+  U19  @map("u19")
+  U20  @map("u20")
+  U21  @map("u21")
+  U23  @map("u23")
+  OPEN @map("open")
+
+  @@map("age_group")
+}
+
+model Jersey {
+  id        String @id @default(uuid()) @db.Uuid
+  schoolId  String @map("school_id") @db.Uuid
+  name      String
+  imagePath String @map("image_path")
+  teams     Team[]
+  school    School @relation(fields: [schoolId], references: [id])
+
+  @@unique([schoolId, name])
+  @@map("jerseys")
 }
