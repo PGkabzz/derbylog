@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { fixtures, sampleScores } from "./seed-fixtures";
 
 const adapter = new PrismaPg({ connectionString: process.env.DIRECT_URL });
 const db = new PrismaClient({ adapter });
@@ -149,6 +150,14 @@ async function saveJersey(schoolId: string, name: string, imagePath: string) {
   });
 }
 
+// A school with its teams. Stops with an error if the slug is wrong.
+function getSchoolWithTeams(slug: string) {
+  return db.school.findUniqueOrThrow({
+    where: { slug },
+    include: { teams: true },
+  });
+}
+
 async function main() {
   const rugby = await db.sport.upsert({
     where: { name: "Rugby" },
@@ -197,10 +206,70 @@ async function main() {
     }
   }
 
+  let matchNumber = 0;
+
+  for (const { home, away, startDate, endDate, played } of fixtures) {
+    const homeSchool = await getSchoolWithTeams(home);
+    const awaySchool = await getSchoolWithTeams(away);
+
+    const fixture = {
+      homeSchoolId: homeSchool.id,
+      awaySchoolId: awaySchool.id,
+      startDate: new Date(startDate),
+    };
+    const details = { endDate: new Date(endDate), venue: homeSchool.name };
+
+    const savedFixture = await db.fixture.upsert({
+      where: { homeSchoolId_awaySchoolId_startDate: fixture },
+      update: details,
+      create: { ...fixture, ...details },
+    });
+
+    for (const homeTeam of homeSchool.teams) {
+      // U14A plays U14A, 1st XV plays 1st XV.
+      const awayTeam = awaySchool.teams.find(
+        (team) =>
+          team.sportId === homeTeam.sportId &&
+          team.ageGroup === homeTeam.ageGroup &&
+          team.level === homeTeam.level,
+      );
+      if (!awayTeam) continue;
+
+      const [homeScore, awayScore] =
+        sampleScores[matchNumber % sampleScores.length];
+      matchNumber++;
+
+      const match = {
+        fixtureId: savedFixture.id,
+        homeTeamId: homeTeam.id,
+        awayTeamId: awayTeam.id,
+      };
+
+      // The 1st XV plays last, on Saturday afternoon. The rest on Friday.
+      const isFirstTeam = homeTeam.ageGroup === "OPEN" && homeTeam.level === 1;
+      const kickOff = isFirstTeam ? `${endDate}T15:00` : `${startDate}T14:00`;
+
+      const result = {
+        kickOffAt: new Date(`${kickOff}:00+02:00`),
+        status: played ? ("FINAL" as const) : ("SCHEDULED" as const),
+        homeScore: played ? homeScore : null,
+        awayScore: played ? awayScore : null,
+      };
+
+      await db.match.upsert({
+        where: { fixtureId_homeTeamId_awayTeamId: match },
+        update: result,
+        create: { ...match, ...result },
+      });
+    }
+  }
+
   const saved = await db.school.findMany();
   console.log("Schools in the database:", saved.length);
   console.table(saved, ["name", "town", "badgePath", "status"]);
   console.log("Teams in the database:", await db.team.count());
+  console.log("Fixtures in the database:", await db.fixture.count());
+  console.log("Matches in the database:", await db.match.count());
 }
 
 main().finally(() => db.$disconnect());
