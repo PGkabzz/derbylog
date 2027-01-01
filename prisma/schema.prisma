@@ -11,30 +11,33 @@ datasource db {
 
 // ---------- schools module ----------
 model School {
-  id           String       @id @default(uuid()) @db.Uuid
-  name         String
-  shortName    String       @map("short_name")
-  slug         String       @unique
-  badgePath    String?      @map("badge_path")
-  mainColour   String       @map("main_colour")
-  secondColour String       @map("second_colour")
-  thirdColour  String?      @map("third_colour")
-  address      String?
-  town         String
-  province     String
-  foundedYear  Int?         @map("founded_year")
-  motto        String?
-  about        String?
-  learnerCount Int?         @map("learner_count")
-  boarderCount Int?         @map("boarder_count")
-  website      String?
-  phone        String?
-  email        String?
-  status       SchoolStatus @default(ACTIVE)
-  createdAt    DateTime     @default(now()) @map("created_at")
-  updatedAt    DateTime     @default(now()) @updatedAt @map("updated_at")
-  teams        Team[]
-  jerseys      Jersey[]
+  id              String       @id @default(uuid()) @db.Uuid
+  name            String
+  shortName       String       @map("short_name")
+  slug            String       @unique
+  badgePath       String?      @map("badge_path")
+  mainColour      String       @map("main_colour")
+  secondColour    String       @map("second_colour")
+  thirdColour     String?      @map("third_colour")
+  address         String?
+  town            String
+  province        String
+  foundedYear     Int?         @map("founded_year")
+  motto           String?
+  about           String?
+  learnerCount    Int?         @map("learner_count")
+  boarderCount    Int?         @map("boarder_count")
+  website         String?
+  phone           String?
+  email           String?
+  status          SchoolStatus @default(ACTIVE)
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @default(now()) @updatedAt @map("updated_at")
+  teams           Team[]
+  jerseys         Jersey[]
+  hostedFestivals Festival[]
+  homeFixtures    Fixture[]    @relation("homeFixtures")
+  awayFixtures    Fixture[]    @relation("awayFixtures")
 
   @@map("schools")
 }
@@ -69,6 +72,9 @@ model Team {
   school    School     @relation(fields: [schoolId], references: [id])
   sport     Sport      @relation(fields: [sportId], references: [id])
   jersey    Jersey?    @relation(fields: [jerseyId], references: [id])
+
+  homeMatches Match[] @relation("homeMatches")
+  awayMatches Match[] @relation("awayMatches")
 
   @@unique([schoolId, sportId, ageGroup, level])
   @@map("teams")
@@ -113,4 +119,71 @@ model Jersey {
 
   @@unique([schoolId, name])
   @@map("jerseys")
+}
+
+// ---------- fixtures module ----------
+model Festival {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  hostSchoolId String    @map("host_school_id") @db.Uuid
+  startDate    DateTime  @map("start_date") @db.Date
+  endDate      DateTime  @map("end_date") @db.Date
+  venue        String
+  hostSchool   School    @relation(fields: [hostSchoolId], references: [id])
+  fixtures     Fixture[]
+
+  @@map("festivals")
+}
+
+model Fixture {
+  id           String    @id @default(uuid()) @db.Uuid
+  homeSchoolId String    @map("home_school_id") @db.Uuid
+  awaySchoolId String    @map("away_school_id") @db.Uuid
+  festivalId   String?   @map("festival_id") @db.Uuid
+  startDate    DateTime  @map("start_date") @db.Date
+  endDate      DateTime  @map("end_date") @db.Date
+  venue        String?
+  isNeutral    Boolean   @default(false) @map("is_neutral")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at")
+  homeSchool   School    @relation("homeFixtures", fields: [homeSchoolId], references: [id])
+  awaySchool   School    @relation("awayFixtures", fields: [awaySchoolId], references: [id])
+  festival     Festival? @relation(fields: [festivalId], references: [id])
+  matches      Match[]
+
+  @@unique([homeSchoolId, awaySchoolId, startDate])
+  @@map("fixtures")
+}
+
+model Match {
+  id         String      @id @default(uuid()) @db.Uuid
+  fixtureId  String      @map("fixture_id") @db.Uuid
+  homeTeamId String      @map("home_team_id") @db.Uuid
+  awayTeamId String      @map("away_team_id") @db.Uuid
+  kickOffAt  DateTime    @map("kick_off_at") @db.Timestamptz
+  field      String?
+  status     MatchStatus @default(SCHEDULED)
+  homeScore  Int?        @map("home_score")
+  awayScore  Int?        @map("away_score")
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @default(now()) @updatedAt @map("updated_at")
+
+  homeTeam Team    @relation("homeMatches", fields: [homeTeamId], references: [id])
+  awayTeam Team    @relation("awayMatches", fields: [awayTeamId], references: [id])
+  fixture  Fixture @relation(fields: [fixtureId], references: [id])
+
+  @@unique([fixtureId, homeTeamId, awayTeamId])
+  @@map("matches")
+}
+
+enum MatchStatus {
+  SCHEDULED      @map("scheduled")
+  POSTPONED      @map("postponed")
+  CANCELLED      @map("cancelled")
+  LIVE           @map("live")
+  ABANDONED      @map("abandoned")
+  RESULT_PENDING @map("result_pending")
+  FINAL          @map("final")
+
+  @@map("match_status")
 }
