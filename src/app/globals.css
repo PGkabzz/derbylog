@@ -14,6 +14,7 @@
   --card-foreground: #0a1628;
   --popover: #ffffff;
   --popover-foreground: #0a1628;
+  --menu: #eef0f4f8; /* the grey menu, a little see-through */
 
   /* Buttons and quiet areas */
   --primary: #0a1628;
@@ -49,6 +50,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-menu: var(--menu);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -107,6 +109,11 @@
   }
   body {
     @apply bg-background text-base text-foreground;
+  }
+  /* An open menu stops the page from scrolling. The scroll bar keeps its place
+     (see html above), so the menu must not add a margin for it. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
   }
 }
 

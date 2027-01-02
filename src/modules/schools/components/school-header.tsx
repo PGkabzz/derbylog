@@ -1,7 +1,8 @@
-import { ChevronLeft, MapPin, Bell } from "lucide-react";
+import { ChevronLeft, MapPin } from "lucide-react";
 import { GlowPanel } from "@/components/shared/glow-panel";
 import { SchoolBadge } from "@/components/shared/school-badge";
 import { schoolColours } from "../utils";
+import { SchoolMenu } from "./school-menu";
 import type { School } from "../queries";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -22,9 +23,7 @@ export function SchoolHeader({ school }: SchoolHeaderProps) {
         <Button variant="glass" size="lg">
           Follow
         </Button>
-        <Button variant="glass" size="icon-lg" aria-label="Notifications">
-          <Bell className="size-5" />
-        </Button>
+        <SchoolMenu name={school.name} website={school.website} />
       </div>
       <div className="flex items-center gap-3.5">
         <SchoolBadge name={school.name} badgePath={school.badgePath} />

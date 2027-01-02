@@ -21,12 +21,13 @@ const options = [
 test("shows the choice that is in the address", () => {
   render(<FilterSelect label="Year" name="year" options={options} />);
 
-  expect(screen.getByRole<HTMLSelectElement>("combobox").value).toBe("2026");
+  expect(screen.queryByRole("button", { name: "Year: 2026" })).not.toBeNull();
 });
 
 test("puts a new choice in the address and keeps the rest", () => {
   render(<FilterSelect label="Year" name="year" options={options} />);
-  fireEvent.change(screen.getByRole("combobox"), { target: { value: "2027" } });
+  fireEvent.keyDown(screen.getByRole("button"), { key: "Enter" });
+  fireEvent.click(screen.getByRole("menuitemradio", { name: "2027" }));
 
   expect(replace).toHaveBeenCalledWith(
     "/schools/test-college?tab=fixtures&year=2027",

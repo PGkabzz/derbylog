@@ -12,4 +12,5 @@ export const sampleSchool: School = {
   secondColour: "#FF0000",
   thirdColour: "#FFFFFF",
   motto: "Always try",
+  website: null,
 };
