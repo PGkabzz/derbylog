@@ -102,6 +102,8 @@
   }
   html {
     @apply font-sans;
+    /* Keeps the place of the scroll bar free, so a page never jumps sideways. */
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-background text-base text-foreground;

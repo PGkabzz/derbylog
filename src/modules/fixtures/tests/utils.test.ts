@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { fixtureDates, opponent } from "../utils";
+import { fixtureDates, opponent, sportNames } from "../utils";
 import { sampleFixture } from "./sample-fixture";
 
 describe("opponent", () => {
@@ -32,4 +32,12 @@ describe("fixtureDates", () => {
   ])("from %s to %s gives %s", (start, end, text) => {
     expect(fixtureDates(new Date(start), new Date(end))).toBe(text);
   });
+});
+
+test("sportNames gives each sport once", () => {
+  const rugby = { homeTeam: { sport: { name: "Rugby" } } };
+  const hockey = { homeTeam: { sport: { name: "Hockey" } } };
+  const fixture = { ...sampleFixture, matches: [rugby, rugby, hockey] };
+
+  expect(sportNames(fixture)).toEqual(["Rugby", "Hockey"]);
 });

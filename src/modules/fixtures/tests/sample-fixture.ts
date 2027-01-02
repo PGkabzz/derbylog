@@ -8,4 +8,5 @@ export const sampleFixture: Fixture = {
   isNeutral: false,
   homeSchool: { name: "Home College", slug: "home-college", badgePath: null },
   awaySchool: { name: "Away High", slug: "away-high", badgePath: null },
+  matches: [{ homeTeam: { sport: { name: "Rugby" } } }],
 };

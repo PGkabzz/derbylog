@@ -1,8 +1,8 @@
 import { ChevronLeft, MapPin, Bell } from "lucide-react";
 import { GlowPanel } from "@/components/shared/glow-panel";
+import { SchoolBadge } from "@/components/shared/school-badge";
 import { schoolColours } from "../utils";
 import type { School } from "../queries";
-import { SchoolBadge } from "./school-badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 

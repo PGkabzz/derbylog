@@ -17,6 +17,18 @@ export function getFixturesBySchool(slug: string) {
       isNeutral: true,
       homeSchool: schoolFields,
       awaySchool: schoolFields,
+      // Each match knows its sport through the home team.
+      matches: {
+        select: {
+          homeTeam: {
+            select: {
+              sport: {
+                select: { name: true },
+              },
+            },
+          },
+        },
+      },
     },
   });
 }

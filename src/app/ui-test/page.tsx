@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { GlowPanel } from "@/components/shared/glow-panel";
+import { SchoolBadge } from "@/components/shared/school-badge";
+import { SportLabel } from "@/components/shared/sport-label";
 import { FixtureHeader } from "@/modules/fixtures/components/fixture-header";
 import { greyHigh, kingswood } from "./sample";
 
@@ -22,6 +24,31 @@ export default function UiTestPage() {
         <GlowPanel shape="header" colours={greyHigh} awayColours={kingswood}>
           Fixture: Grey High v Kingswood
         </GlowPanel>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="p-4 font-heading text-xl font-bold">SchoolBadge</h2>
+        <div className="flex items-center gap-4 px-4">
+          <SchoolBadge
+            name="Kingswood"
+            badgePath="badges/kingswood-college.png"
+          />
+          <SchoolBadge
+            name="Kingswood"
+            badgePath="badges/kingswood-college.png"
+            size="small"
+          />
+          <SchoolBadge name="No badge" badgePath={null} size="small" />
+        </div>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="p-4 font-heading text-xl font-bold">SportLabel</h2>
+        <div className="flex gap-1.75 px-4">
+          <SportLabel name="Rugby" />
+          <SportLabel name="Hockey" />
+          <SportLabel name="Tennis" />
+        </div>
       </section>
 
       <section className="grid gap-4">

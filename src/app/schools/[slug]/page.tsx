@@ -3,6 +3,7 @@ import { SchoolHeader } from "@/modules/schools/components/school-header";
 import { SchoolOverview } from "@/modules/schools/components/overview/school-overview";
 import { getSchoolBySlug } from "@/modules/schools/queries";
 import { PageTabs } from "@/components/shared/page-tabs";
+import { SchoolFixtures } from "@/modules/fixtures/components/school-fixtures/school-fixtures";
 
 const tabs = [
   { value: "overview", label: "Overview" },
@@ -31,7 +32,7 @@ export default async function SchoolPage({
       <SchoolHeader school={school} />
       <PageTabs label="School" tabs={tabs} active={current} />
       {current === "overview" && <SchoolOverview school={school} />}
-      {current === "fixtures" && <p className="p-4">Fixtures come here.</p>}
+      {current === "fixtures" && <SchoolFixtures slug={slug} />}
     </main>
   );
 }

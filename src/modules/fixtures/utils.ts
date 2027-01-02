@@ -32,3 +32,9 @@ export function fixtureDates(start: Date, end: Date) {
 
   return `${startDay} ${startMonth} - ${endDay} ${endMonth}`;
 }
+
+// The sports in a fixture, each one once: ["Rugby", "Hockey"].
+export function sportNames(fixture: Fixture) {
+  const names = fixture.matches.map((match) => match.homeTeam.sport.name);
+  return [...new Set(names)];
+}
