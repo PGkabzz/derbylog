@@ -1,5 +1,5 @@
 import { SectionCard } from "@/components/shared/section-card";
-import { schoolColours } from "@/modules/schools/colours";
+import { schoolColours } from "@/modules/schools/utils";
 import type { School } from "@/modules/schools/queries";
 
 type AtAGlanceProps = {

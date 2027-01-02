@@ -178,7 +178,7 @@ flowchart TB
   FX --> DB
 ```
 
-1. Each module lives in `src/modules/<name>/` with its own logic, types, database queries, screen parts (`components/`) and tests (`tests/`). Pages in `src/app` only put these together.
+1. Each module lives in `src/modules/<name>/` with its own logic, types, database queries (`queries.ts`), small functions (`utils.ts`), screen parts (`components/`) and tests (`tests/`). Pages in `src/app` only put these together.
 2. Pages and API routes call a module's public functions. They never query the database directly.
 3. A module never reads another module's tables. It asks that module instead.
 4. To read data, a page calls the module function directly, with no API in between. To save data, a form calls a Server Action. We add API routes only when something outside the website needs our data, such as a phone app.

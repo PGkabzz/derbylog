@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { schoolColours } from "../colours";
+import { schoolColours } from "../utils";
 import { sampleSchool } from "./sample-school";
 
 describe("schoolColours", () => {
